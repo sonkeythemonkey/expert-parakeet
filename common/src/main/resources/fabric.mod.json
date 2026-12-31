@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "sonion",
+  "version": "${version}",
+  "name": "Sonion Client",
+  "description": "Utility client. Press Right Shift for the menu.",
+  "environment": "client",
+  "entrypoints": { "client": ["net.sonion.SonionClient"] },
+  "mixins": ["sonion.mixins.json"],
+  "depends": { "fabricloader": ">=0.19.0", "minecraft": "${minecraft}", "java": ">=${javaver}" },
+  "breaks": { "antiview": "*" }
+}

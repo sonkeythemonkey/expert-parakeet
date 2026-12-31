@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "net.sonion.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["MinecraftMixin", "MinecraftAccessor", "EntityMixin", "ConnectionMixin", "ClientPacketListenerMixin", "HudMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

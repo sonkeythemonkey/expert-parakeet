@@ -1,0 +1,30 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = "${mod_version}+${minecraft_version}"
+base { archivesName = 'sonion-client' }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+}
+
+sourceSets.main {
+    java {
+        srcDir '../common/src/main/java'
+        srcDir '../compat-26.2/java'
+    }
+    resources.srcDir '../common/src/main/resources'
+}
+
+processResources {
+    def props = [version: project.version, minecraft: project.minecraft_version, javaver: project.java_version]
+    inputs.properties props
+    filesMatching('fabric.mod.json') { expand props + [minecraft: '~26.2'] }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
